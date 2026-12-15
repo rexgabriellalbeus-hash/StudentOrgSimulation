@@ -15,6 +15,6 @@ public class MembershipApp extends Application {
 
     @Override
     protected void onAccepted() {
-        extraOrg.registerMember(getStudent()); // creates the Membership
+        extraOrg.registerMember(getStudent());
     }
 }
