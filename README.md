@@ -19,7 +19,7 @@ The simulation models the membership process of two kinds of student organizatio
 - **Co-curricular organizations:** enrolled students are automatically made members based on their college or program. No application is needed.
 - **Extra-curricular organizations:** students apply for membership, and an administrator reviews the application.
 
-Active members can also apply as an **officer** or **volunteer**. Applications are recorded by category only (no specific positions). An administrator can update application statuses and set memberships to Active or Inactive. Only currently enrolled students can participate: inactive students are restricted, and graduated students are blocked.
+Active members can also apply as an **officer** or **volunteer**. Applications are recorded by category only (no specific positions). An administrator can update application statuses and set memberships statuses. Only currently enrolled students can participate.
 
 All data is fictional, held in memory, and does not affect any real university records.
 
