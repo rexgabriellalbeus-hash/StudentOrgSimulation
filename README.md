@@ -3,7 +3,8 @@
 A Java program which simulates how students with different courses have different opportunities when it comes to joining an organization.
 
 **Simulation of Student Organization Membership and Management at Ateneo de Naga University**
-CSMC211 – Object-Oriented Programming & Design, Final Project (December 2026)
+
+CSMC211 – Object-Oriented Programming & Design, Final Project
 
 **Group members**
 - Rex Gabriel L. Albeus
