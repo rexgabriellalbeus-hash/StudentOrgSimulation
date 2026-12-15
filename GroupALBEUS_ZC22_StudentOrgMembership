@@ -1,0 +1,490 @@
+\documentclass[12pt,oneside]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[a4paper,left=1.25in,right=1in,top=1in,bottom=1in]{geometry}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{tocloft}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+\usepackage{caption}
+\usepackage{microtype}
+\setstretch{1.5}
+\setlength{\parindent}{0.5in}
+\setlength{\parskip}{0pt}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\renewcommand{\contentsname}{TABLE OF CONTENTS}
+\renewcommand{\bibname}{REFERENCES}
+\titleformat{\chapter}[display]{\normalfont\bfseries\centering}{CHAPTER \thechapter}{10pt}{\MakeUppercase}
+\titlespacing*{\chapter}{0pt}{-10pt}{24pt}
+\captionsetup{font=small,labelfont=bf}
+\graphicspath{{assets/}}
+\begin{document}
+\begin{titlepage}
+\centering
+\vspace*{0.7in}
+{\Large\bfseries Simulation of Student Organization Membership and Management at Ateneo de Naga University\par}
+\vspace{0.35in}
+{\large Rex Gabriel L. Albeus\\[0.12in] Bachelor of Science in Computer Science\par}
+\vspace{0.18in}
+{\large Renz Bryan P. Balondo\\[0.12in] Bachelor of Science in Computer Science\par}
+\vspace{0.18in}
+{\large Nico Al Ignatius V. Cepeda\\[0.12in] Bachelor of Science in Computer Science\par}
+\vspace{0.18in}
+{\large Lander D. Sto. Domingo\\[0.12in] Bachelor of Science in Computer Science\par}
+\vfill
+Final project submitted to the faculty of the\\
+Department of Computer Science\\
+College of Computer Studies, Ateneo de Naga University\\[0.12in]
+in partial fulfillment of the requirements for\\
+CSMC211 -- Object-Oriented Programming \& Design
+\vfill
+December 2026\\Naga City, Philippines
+\vspace*{0.35in}
+\end{titlepage}
+\pagenumbering{roman}
+\chapter*{ABSTRACT}
+\addcontentsline{toc}{chapter}{Abstract}
+This system is centered around a simulation for membership and management of student organizations using Object-Oriented Programming (OOP) techniques for Ateneo de Naga University. The simulation represents membership procedures of recognized student organizations in the university. It covers two categories of student organizations: co-curricular and extra-curricular. Co-curricular organizations automatically assign students as members based on their enrolled college or academic program, without requiring a separate membership application. Extra-curricular organizations require students to submit membership applications, which are reviewed by an organization administrator. Active members may also submit officer and volunteer applications, which are managed without specifying particular positions or titles. Administrators can view and update membership and application statuses. Eligibility verification ensures that only currently enrolled students participate in membership and application processes, while memberships of students who become inactive are retained as inactive records. The simulation applies encapsulation, inheritance, polymorphism, and abstraction to organize the program. Overall, it models the membership and application processes of student organizations at Ateneo de Naga University.
+
+\vspace{1em}
+\noindent\textbf{Keywords:} object-oriented programming, student organizations, membership management
+\clearpage
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\chapter{Introduction \& System Parameters}
+\section{Project Context}\label{sec:1-1}
+Student involvement in extracurricular activities has been associated with important aspects of college student development, including social integration, interpersonal development, and engagement in the college experience [4]. Generally, there are two categories of student organizations: co-curricular organizations, where students are automatically assigned as members based on their enrolled college or academic program, and extra-curricular organizations, where interested students must submit membership applications that undergo administrative review and approval. Active members may also submit applications for officer and volunteer opportunities within their respective organizations.
+
+Managing these organizations involves several linked processes. Organization administrators must verify student eligibility and review and process membership applications. Furthermore, the administrator should track student member status, while also managing officer and volunteer applications. Due to the different membership procedures for co-curricular and extra-curricular organizations, a system is needed to capture and represent the processes of student eligibility, and student member management processes along with officer/volunteer status tracking.
+
+Simulation provides a practical way to represent and study these organizational workflows in a controlled environment without interfering with actual university enrollment systems or the operations of the Office of Student Affairs. Applying the principles of Object-Oriented Programming, it allows the distinct organization types, student roles, eligibility rules, and administrative functions to be modeled as modular, interacting entities. Within this context, the project simulates the core membership and management processes of recognized student organizations at Ateneo de Naga University.
+
+\section{Purpose and Description}\label{sec:1-2}
+The purpose of this project is to simulate how student organizations at Ateneo de Naga University handle their membership and manage their organization. It focuses on the processes of joining an organization, submitting officer and volunteer applications, and managing student memberships. The simulation aims to show how these processes work and how they can be represented using Object-
+
+Oriented Programming. The simulation covers two types of student organizations: co-curricular and extra- curricular. For co-curricular organizations, students are automatically assigned as members based on their enrolled college or academic program. On the other hand, students who want to join extra-curricular organizations must first submit a membership application and wait for approval. Once accepted and granted active membership, students may also submit officer or volunteer applications within their respective organizations, which are reviewed by the administrator.
+
+The simulation will also include administrator functions for viewing and editing membership statuses, as well as viewing and updating the statuses of officer and volunteer applications. It will also consider student eligibility based on their enrollment status. Only currently enrolled students at Ateneo de Naga University can become active members, officers, or volunteers. Overall, the project aims to represent the basic processes involved in student organization membership and management.
+
+\section{Objectives}\label{sec:1-3}
+The goal of the project is to mimic the process of membership and management in co-curricular and extra-curricular groups at Ateneo de Naga University.
+
+In other words, the project will be aiming to achieve the following outcomes:
+
+\begin{itemize}\item Create a simulation used to manage the membership of students in co-curricular and extra-\end{itemize}
+curricular groups.
+
+\begin{itemize}\item Automatically assign students to their respective co-curricular organizations based on their\end{itemize}
+enrolled college or academic program.
+
+\begin{itemize}\item Allow active members to submit officer and volunteer applications and enable administrators to\end{itemize}
+monitor and update their application statuses.
+
+\begin{itemize}\item Allow eligible students to submit membership applications to extra-curricular organizations for\end{itemize}
+administrative review and approval.
+
+\begin{itemize}\item Enable administrators to view and update student membership statuses.\end{itemize}
+\begin{itemize}\item Use the four main concepts of OOP namely encapsulation, inheritance, polymorphism, and\end{itemize}
+abstraction in system development.
+
+\section{Scope and Limitations}\label{sec:1-4}
+The proposed system is an information system that simulates the process of membership in various types of student organizations registered at Ateneo de Naga University. The information system will deal with two different types of student organizations namely co-curricular and extra-curricular. The process of becoming a member of a co-curricular organization entails having a direct link through being a student of Ateneo de Naga University in a specific academic program. Students who wish to be part of an extra-curricular organization will need to submit a membership application and upon approval by an administrator will officially become members.
+
+The system includes membership applications for extra-curricular organizations and officer and volunteer applications submitted only by students who hold active membership in the respective organization. Co- curricular memberships are automatically assigned based on the student's enrolled college or academic program and do not require a separate membership application. Officer and volunteer applications are recorded and categorized by type but not by any particular officer or volunteer role. The administrator is able to view and update the statuses of submitted membership, officer, and volunteer applications through the Applications module. Additionally, the administrator can view existing membership records and update their status between Active and Inactive through the Members module.
+
+This simulation applies only to currently registered students at Ateneo de Naga University. Alumni and other individuals who are no longer enrolled are not eligible for membership or submission of applications to be officers and volunteers. The system does not simulate the selection, appointment, assignment, or management of specific officer positions and volunteer roles within student organizations. Event registration and attendance are also not simulated, nor is the processing of financial or other transactions as part of organizational elections. Furthermore, it does not simulate the actual university enrollment process or the official student organization accreditation procedures and application processing handled by the Office of Student Affairs (OSA). All records about the simulation (such as student details, organizations, membership information, and applications) are part of the simulation and will not change or affect university records.
+
+\section{Significance}\label{sec:1-5}
+The proposed topic will prove beneficial to the students, the organization's officers and the future developers through the simulated platform of student organization membership management, and other
+
+aspects of organization management. As for the students themselves, it will help them better understand all the recognized organizations at Ateneo de Naga University and learn about their membership requirements, while at the same time, learn about opportunities to be in leadership positions and volunteer. This gives administrators an easy way to view student membership information and update membership status, as well as track and update volunteer and officer application records. The system allows administrators to monitor student membership data and the status of officer and volunteer applications.
+
+\chapter{Conceptual Framework \& Parameter Justification}
+This chapter presents the conceptual framework of the simulation, the membership and application procedures, the program flow, the object-oriented design, the design considerations, and the justification of the parameters that served as the basis of the development of the proposed ADNU Student Organization Membership and Management Simulation. It tackles the concepts of student organization management, co-curricular and extra-curricular involvements, membership management systems, organizational administration, and application of Object Oriented Programming.
+
+\section{Conceptual Framework}\label{sec:2-1}
+The project uses the Input-Process-Output (IPO) model, shown in Figure 2.1, to show how the simulation handles student organization membership and management. The input consists of the selected user role (Student or Administrator), the administrator's login credentials, the student record (ID, name, college, program, and enrollment status), the records of co-curricular and extra-curricular organizations including their membership requirements, extra-curricular membership applications, officer and volunteer applications, and the administrator's decisions to accept, reject, or disqualify an application and to set a membership status to Active or Inactive.
+
+The process begins by retrieving the student record and verifying enrollment status. Participation of inactive students is restricted, and graduated students (alumni) are blocked. Co-curricular membership is then assigned automatically by college or program, while extra-curricular membership applications are processed after the membership requirements are validated. For officer and volunteer applications, the system checks that the student holds an active membership. Each submitted application is recorded with the status PENDING. After the administrator logs in, the administrator reviews membership, officer, and volunteer applications and views and updates membership statuses, and the student is notified of each status update. The output consists of active co-curricular membership, the status of extra-curricular membership applications (pending, accepted, rejected, or disqualified), active extra-curricular membership created on acceptance, officer and volunteer application statuses, updated membership records (active or inactive), and eligibility, participation, and status update notifications.
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.92\textwidth]{figure-000.png}
+\caption{Input-Process-Output (IPO) Model of the Simulation}\label{fig:figure 2}
+\end{figure}
+\section{Membership Assignment and Application Procedures}\label{sec:2-2}
+In simulating two kinds of membership procedures, we have been relying upon the distinction in the classification between co-curricular and extra-curricular organizations.
+
+\subsection{Co-Curricular Organizations}\label{sec:2-2-1}
+Co-curricular organizations refer to organizations tied to a particular student college or academic program. Membership in these organizations is automatically assigned to eligible students based on their enrolled college or academic program. Therefore, students are not required to submit a separate membership application to become members of their respective co-curricular organizations.
+
+The simulation first checks the student's enrollment status to determine eligibility. If the student is currently enrolled, the system identifies the appropriate co-curricular organization based on the student's college or academic program and automatically assigns the corresponding membership. Since the student is automatically assigned as a member, they may directly submit an officer or volunteer application, provided that their membership status is ACTIVE.
+
+\subsection{Extra-Curricular Organizations}\label{sec:2-2-2}
+Extra-curricular organizations are not automatically associated with students according to their college or academic program. Instead, students who wish to join these organizations must submit a membership application to their chosen organization.
+
+The administrator reviews the submitted membership applications and updates their statuses based on the evaluation. Applications may be marked as Pending, Rejected, Disqualified, or Accepted. Once an application is accepted, the student is considered an active member of the organization. Students who become active members may subsequently submit applications for officer or volunteer opportunities within the organization.
+
+\subsection{Officer and Volunteer Applications}\label{sec:2-2-3}
+The simulation includes officer and volunteer applications submitted by students who are already members of an organization. These applications let members express interest in taking part in the organization beyond regular membership. The simulation does not hold the titles of officer or volunteer positions, so each application is recorded only under the category officer or volunteer.
+
+Only students who are enrolled and hold an active membership can submit an officer or volunteer application. Students who are not enrolled, including alumni, and students whose membership is inactive cannot submit one.
+
+Each submission will initially be assigned a PENDING status until the administrator reviews and updates it to the appropriate status, which may be ACCEPTED, REJECTED, or DISQUALIFIED.
+
+The submission process involves recording submissions and tracking statuses; it does not involve the selection, appointment, or assignment of students to an officer position or volunteer role by either organization.
+
+Officer and volunteer applications submitted by students who do not meet the active membership requirement cannot be accepted and must be marked as Rejected.
+
+\section{Overall Program Flowchart}\label{sec:2-3}
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.82\textwidth]{figure-002.png}
+\caption{Overall Program Flowchart of the Student Organization Membership and Management Simulator}\label{fig:figure 2}
+\end{figure}
+Figure 2.2 illustrates the entire process involved in the ADNU Student Organization Membership and Management Simulation. Upon starting the simulation, the user selects either the Student or Administrator role, and the system proceeds according to the selected role. When the Student role is selected, the system determines the student's enrollment status. Students who are currently enrolled may proceed to select an organization type, either Co-Curricular or Extra-Curricular. For Co-Curricular Organizations, students are automatically assigned to their respective organizations based on their college or academic program; therefore, no membership application is required. However, students who are
+
+already members may apply for an officer or volunteer position, provided that their membership is active. For Extra-Curricular Organizations, students who do not yet have an active membership must first submit a membership application and wait for administrative approval. Once accepted and granted active membership, they may subsequently submit officer or volunteer applications. Once an application is submitted, its status is initially set to PENDING. The administrator can subsequently notify the student regarding the application's status and any updates made during the review process. Meanwhile, inactive students are restricted from active participation, while alumni or graduated students are considered ineligible to participate in the simulation.
+
+On the administrator's module, the administrator gains access to the module by using admin login to access the Applications or Members modules. Once in the Applications module, the administrator is able to view the applications that have been submitted and update the application's status to either Pending, Rejected, Disqualified, or Accepted. Within the Members module, the administrator views the membership records, and updates a student's membership status to either Active or Inactive depending upon the factors, which include graduation, shifting of course, or unenrollment. Once the application/ membership records are updated, the administrator can notify the applicant regarding the student's application status update or changes. Both processes conclude by returning the user to the main menu.
+
+\section{Object-Oriented Design Structure}\label{sec:2-4}
+Figure 2.3 presents the UML class diagram of the simulation, illustrating the classes, attributes, operations, and relationships that describe the structure of the system. UML provides a standardized graphical language for specifying, visualizing, and documenting software system models [1].
+
+\begin{figure}[htbp]\centering
+\includegraphics[width=0.98\textwidth]{figure-003.png}
+\caption{UML Class Diagram of the Simulation}\label{fig:figure 2}
+\end{figure}
+Figure 2.3 shows the classes of the simulation and how they connect to each other. It starts with the User class, which is abstract and keeps the details that every user has, like the ID and the name, and the Student and the Administrator both come from it. The Student is the one who submits applications and has the eligibility check, while the Administrator logs in with a passcode, reviews those applications, manages the membership records, and notifies the student of status changes. On the organization side, Organization is also abstract and has two types, CoCurricularOrg and ExtraCurricularOrg. The first one assigns members automatically through autoAssignMembers() based on their college and program, and the second one checks the membership requirements through checkRequirements(). Both have their own registerMember(), so the same action follows different rules depending on the type of organization.
+
+The applications are set up in a similar way. Application is an abstract class that implements the Reviewable interface, so any application can be approved, rejected, or disqualified, and it has three types, which are MembershipApp, OfficerApp, and VolunteerApp, each with its own validate() method. Every application is submitted by one Student and is meant for one Organization, then it is reviewed by an Administrator, although a pending application does not have a reviewer yet. Once a membership application is accepted, or a student is automatically assigned to a co-curricular organization, a Membership is created to link the Student to the Organization, and the Administrator can change its status between active and inactive. This is also why OfficerApp and VolunteerApp depend on Membership, because a student can only apply as an officer or volunteer if they already have an active membership.
+
+\section{Design Considerations}\label{sec:2-5}
+The development of the Simulation of Student Organization Membership and Management for Ateneo de Naga University was guided by several considerations designed to ensure the system accurately modeled the process and administrative mechanisms of student organizations. These considerations show how the system structure was developed, what its functionalities, operational limitations, and who should be able to use it.
+
+\begin{itemize}\item Organization Classification - The system distinguishes between co-curricular organizations and\end{itemize}
+extra-curricular organizations. Co-curricular organizations automatically assign students as members based on their enrolled college or academic program without requiring a membership
+
+application. Extra-curricular organizations require students to submit membership applications that undergo administrative review and approval.
+
+\begin{itemize}\item Student Eligibility - Only currently enrolled students can be members of an organization or apply\end{itemize}
+for officer positions or volunteer opportunities within an organization.
+
+\begin{itemize}\item Membership Status Management - The system allows an administrator to see, and modify a\end{itemize}
+student's membership status for an organization.
+
+\begin{itemize}\item Officer and Volunteer Applications - The system allows students with active membership status in\end{itemize}
+an organization to submit an application for an officer position or volunteer opportunity. Once submitted, the application is reviewed by the administrator, who accepts, rejects, or disqualifies it.
+
+\begin{itemize}\item User Role Separation - Students and administrators have separate functionality. Students have\end{itemize}
+access to membership features and application features, while administrators have access to management features.
+
+\begin{itemize}\item Object-Oriented Structure - The system applies encapsulation, inheritance, polymorphism, and\end{itemize}
+abstraction to organize its classes and objects while promoting code reusability and maintainability.
+
+\begin{itemize}\item Application Status Monitoring - The administrator can view and update the statuses of submitted\end{itemize}
+extra-curricular membership, officer, and volunteer applications through the Applications module. The administrator can also view existing membership records and modify their statuses between Active and Inactive through the Members module. In summary, the factors that were considered during the development of the simulation provided an assurance of how far functionalities of the simulation system can take place within the context of the defined project scope and goals.
+
+\section{Parameter Justification}\label{sec:2-6}
+The parameters are the attributes of the classes in the UML class diagram (Figure 2.3). Table 2.1 lists each parameter and why it is needed, and Table 2.2 lists the allowed values of the status parameters.
+
+{\small
+\begin{longtable}{|L{3.0cm}|L{3.2cm}|L{1.2cm}|p{6.1cm}|}
+\caption{Parameters of the simulation and their justification}\label{tab:parameters}\\
+\hline\textbf{Class} & \textbf{Parameter} & \textbf{Type} & \textbf{Justification}\\\hline
+\endfirsthead
+\hline\textbf{Class} & \textbf{Parameter} & \textbf{Type} & \textbf{Justification}\\\hline
+\endhead
+User & user\allowbreak ID & String & Gives each student and administrator a unique identifier, so the correct record can be retrieved when a user is selected.\\\hline
+User & first\allowbreak Name, last\allowbreak Name & String & Used to display names in records, application results and notifications.\\\hline
+Administrator & passcode & String & Used by login() so that only the administrator can open the Applications and Members modules.\\\hline
+Student & college & String & Determines which co-curricular organization the student is automatically assigned to, and whether the student meets an extra-curricular organization's requirement.\\\hline
+Student & program & String & Used together with the college for co-curricular assignment, since membership depends on the enrolled college or academic program.\\\hline
+Student & enrollment\allowbreak Status & String & Holds ENROLLED, INACTIVE or GRADUATED. It drives the eligibility check: only enrolled students can become members or submit applications, and alumni are restricted.\\\hline
+Organization & organization\allowbreak ID & String & Uniquely identifies each recognized organization in the records.\\\hline
+Organization & organization\allowbreak Name & String & Shown in membership records and in the application list the administrator reviews.\\\hline
+CoCurricular\allowbreak Org & assigned\allowbreak College & String & The college whose students are automatically assigned to this organization.\\\hline
+CoCurricular\allowbreak Org & assigned\allowbreak Program & String & The academic program covered by the organization. It allows assignment by program, or ANY for every program in the college.\\\hline
+Extra\allowbreak Curricular\allowbreak Org & membership\allowbreak Requirements & String & Stores the membership requirement of an extra-curricular organization. ANY means students from any college or program may apply; otherwise, the value identifies the required college or academic program checked by checkRequirements().\\\hline
+Application & application\allowbreak ID & String & Identifies each application so the administrator can select and review it.\\\hline
+Application & status & String & Holds PENDING, ACCEPTED, REJECTED, or DISQUALIFIED. It identifies applications awaiting administrative review and records the administrator's decision. The application type is represented by its class.\\\hline
+Membership & membership\allowbreak ID & String & Identifies each membership record.\\\hline
+Membership & status & String & Holds ACTIVE or INACTIVE. A member must be ACTIVE to submit an officer or volunteer application. Inactive memberships are kept as records.\\\hline
+\end{longtable}
+}
+
+
+\begin{longtable}{|L{3.8cm}|L{3.8cm}|p{6.3cm}|}
+\caption{Allowed values of the status parameters}\label{tab:status-values}\\
+\hline\textbf{Parameter} & \textbf{Allowed Values} & \textbf{What it controls}\\\hline
+\endfirsthead
+\hline\textbf{Parameter} & \textbf{Allowed Values} & \textbf{What it controls}\\\hline
+\endhead
+Student.\allowbreak enrollment\allowbreak Status & ENROLLED, INACTIVE, GRADUATED & Determines whether a student is eligible to participate. Enrolled students may proceed with membership and application processes; inactive students are restricted from active participation; graduated students are ineligible.\\\hline
+Application.\allowbreak status & PENDING, ACCEPTED, REJECTED, DISQUALIFIED & Records the status of membership, officer, and volunteer applications following administrative review.\\\hline
+Membership.\allowbreak status & ACTIVE, INACTIVE & Indicates whether the student currently belongs to the organization and can submit officer or volunteer applications.\\\hline
+\end{longtable}
+
+
+\chapter{Object-Oriented Methodology}
+\section{Development Process Overview}\label{sec:3-1}
+The development consists of activities like requirements system modeling, design and implementation, and system testing, all contributing in different ways to developing and evaluating the systems [3]. The group interviewed representatives of the organization using semi-structured interviews in order to find out about their procedures of membership in the organizations, both co-curricular and extra- curricular ones. They collected the data and made a comparison between these two organizational types based on similarities and differences with the aim of identifying the system requirements, simulation parameters and development rules for the system under consideration. As it turned out, after the initial data collection and requirements determination the team proceeded with object-oriented modeling to determine the main classes, objects, attributes, methods and relationships representing the system being developed. Next, the team created UML diagrams, in particular flowcharts, to visualize the system structure, processes and interactions. Once that was done, the developers built two modules of the system: Student and Administrator, using the object-oriented principles and features. Afterward, the team integrated and tested these modules to ensure that they met all the previously defined system functional requirements and development rules [5].
+
+\section{Data Gathering and Requirements Identification}\label{sec:3-2}
+The group conducted semi-structured interviews with representatives from TACTICS and Ateneo University Choir on November 27, 2026 and December 10, 2026 to understand how each handles membership, applications, and status tracking.
+
+The membership process explained by Christian, the TACTICS president, showed that membership in TACTICS was automatic upon enrollment, so no application was needed. Any enrolled BSIT or BSCS student was a member, and a membership fee was charged. TACTICS had about 600 members in the current school year, an estimate that varies with enrollment. In the University Choir, by contrast, applicants filled out an online form (Google Forms) asking for their name, student ID, college, program, year level, reason for joining, voice classification, and choir experience. One of the members within the organization named Lander Sto. Domingo also stated that they also submitted a video of themselves
+
+singing two songs, one in English and one in Tagalog. Applicants who passed the video screening then attended a face-to-face audition at the University Choir office. The choir director and the officers or section leaders reviewed the applicants, and results were sent by email. Applicants could not attend rehearsals or engagements until they were accepted.
+
+In regards to who can join these organizations, TACTICS was open only to BS IT and BS CS students who were currently enrolled, and the TACTICS president did not describe any year-level requirement. Alumni were no longer considered active members, but the organization still reached out to them and invited them to some events as former members. In the University Choir, applicants had to be enrolled in the current school year and provide all required information and prerequisites, and incomplete information or unmet prerequisites led to rejection. The choir had no fixed limit on members, and the choir director decided when auditions opened.
+
+TACTICS grouped its members into three classifications, which are the officers, who formed an elected executive board, regular members, who made up the student body, and student volunteers. Under the organization's constitution, all members were eligible for officer positions as long as they were active, with no other stated qualification. Volunteering was open to all TACTICS members. In the University Choir, officers were not chosen through an open application. Instead, the previous position holder searches for an understudy, a potential successor for the position. During the election, any member could nominate candidates, and the formal voting was conducted through Google Forms. The choir offered no volunteer opportunities, since its scholarship members were already required to take part in all organizational activities.
+
+Despite how big either organizations are, the TACTICS organization had no formal active or inactive status. Christian observed that some members were more active than others but did not consider anyone inactive, because membership continued as long as the student was enrolled. The organization kept a directory of student volunteers containing general information, contact details, student details, and emergency contact information, but it did not keep its own records of the whole student body since the department already had them. Announcements were sent through social media and other communication channels. The University Choir classified its members as either Trainee or Member. A Trainee was a probationary member under observation for six months, while a Member was a full-fledged member who might also hold a role such as officer or section leader. A Trainee became a Member after staying active for six months and passing all required exams. A Member could become inactive by informing the choir director or an officer in advance whether they would stay active for the current or next semester.
+
+\section{Object-Oriented Modeling}\label{sec:3-3}
+In object-oriented programming, classes define the attributes and behaviors of objects, allowing related data and operations to be organized into reusable software components [2]. The common attributes among Student and Administrator are name and ID, which can be used as a parent class. The Student attributes college, program, and enrollmentStatus are based on the eligibility answers, since both organizations required current enrollment and TACTICS limited membership to BSIT and BSCS students.
+
+The two membership procedures that the respondents described led to the abstract Organization class and its two subclasses. TACTICS assigned members automatically upon enrollment, which became CoCurricularOrg and its autoAssignMembers() method. The Choir required a form, a screening, and an audition with administrative review, which became ExtraCurricularOrg and its checkRequirements() method. Since both subclasses register members under different rules, registerMember() is overridden in each, which is where polymorphism applies. The Choir's review and its rejection of incomplete applications led to the abstract Application class, which implements the Reviewable interface. The MembershipApp, OfficerApp, and VolunteerApp subclasses each override validate(), and the status values PENDING, ACCEPTED, REJECTED, and DISQUALIFIED represent the outcome of a review. Based on the eligibility requirements identified from the interviews, the simulation requires students to have an active Membership before submitting officer or volunteer applications.
+
+The model simplifies several practices the respondents described. The Choir's multi-stage screening (form, video, audition) is represented as one application that stays PENDING until the administrator decides. Both organizations chose their officers through elections, which the simulation does not model, and the Choir had no volunteers while TACTICS opened volunteer roles to all members, so the simulation has only the members who can apply, and applications are recorded by category only. The Choir's Trainee and Member classes, and TACTICS's lack of any inactive status, are reduced to the two Membership statuses ACTIVE and INACTIVE, which the administrator updates. TACTICS's membership fee and the Choir's trainee probation are not simulated.
+
+\section{Object-Oriented Design and Implementation}\label{sec:3-4}
+The system was developed using Java and the four fundamental principles of Object-Oriented Programming (OOP), namely encapsulation, inheritance, polymorphism, and abstraction. These principles provide a structured approach to organizing classes, managing data, and defining the relationships and behaviors of objects in software development [2].
+
+\subsection{Implementation of Encapsulation}\label{sec:3-4-1}
+Encapsulation was implemented by declaring class attributes as private to restrict direct access from other classes. Getter and setter methods were used to retrieve and modify information such as student details, membership statuses, and application records. This approach supports data encapsulation by controlling how an object's internal information is accessed and modified [2].
+
+\subsection{Implementation of Inheritance}\label{sec:3-4-2}
+Inheritance was implemented using the Java keyword extends, allowing subclasses to inherit accessible attributes and methods from their parent classes. This was applied to classes such as Student and Administrator, which inherit common user information from User, and CoCurricularOrg and ExtraCurricularOrg, which inherit shared organizational properties from Organization. This reduces repeated code by allowing common attributes and behaviors to be defined in their respective parent classes [2].
+
+\subsection{Implementation of Polymorphism}\label{sec:3-4-3}
+Polymorphism was implemented through method overriding, allowing subclasses to provide their own implementations of inherited methods. For example, CoCurricularOrg and ExtraCurricularOrg implement their respective membership registration processes differently through the registerMember() method. This allows the same method to perform different operations depending on the object invoking it [2].
+
+\subsection{Implementation of Abstraction}\label{sec:3-4-4}
+Abstraction was implemented through abstract classes and methods that define common attributes and behaviors without requiring every implementation detail to be specified in the parent class. The User and Organization classes establish shared structures, while their subclasses provide the specific implementations required by each user role and organization type [2].
+
+The Reviewable interface also supports abstraction. It declares approve(), reject(), and disqualify() without implementation, and the abstract class Application implements it, so every application type shares the same review operations while MembershipApp, OfficerApp, and VolunteerApp each provide their own validate() method. The abstract classes User and Organization work the same way for the two user roles and the two organization types [2].
+
+\section{System Integration and Testing}\label{sec:3-5}
+\subsection{System Integration}\label{sec:3-5-1}
+After developing the Student and Administrator modules separately, the group integrated them into a single Java program. A main menu asks the user to select a role, then routes the user to the corresponding module. The modules share the same lists of students, organizations, applications, and memberships, so an application submitted in the Student module appears in the Administrator module for review, and the administrator's decision is reflected when the student checks their status. In-memory ArrayLists in Main hold students, coOrgs, extraOrgs, and applications. Each Organization holds its own List<Membership>. Nothing is saved to a file or database, so all data resets when the program closes. During integration, the group created the program with hardcoded sample records in seedData(), which includes 6 students, 3 co-curricular orgs, and 3 extra-curricular orgs. The Main class holds the role menu (1. Student, 2. Administrator, 0. Exit) that calls studentRole() or adminRole(). Both use the same static lists. Once a student user logs in and sends an application for membership in the chosen extracurricular organization, a student's applications.add(app) is what the admin sees in applicationsModule(). The admin's reviewApplication() sends a notification stored in the student's notifications list. To access the admin module, the program is hardcoded to a single passcode, which is “admin123”. Despite the size of the program, the problem throughout the system integration is making the program more dynamic but held back by time.
+
+\subsection{Testing Approach}\label{sec:3-5-2}
+The group conducted functional (black-box) testing to check whether the integrated program followed the requirements in Section 1.3 and the procedures in Section 2.2. The group ran each test case through the program's menu using simulated student and organization records, since the simulation does not use real university data. The tests were run in OnlineGDB. For each case, the group compared the expected result with the actual output and recorded whether it passed.
+
+\subsection{Test Cases and Results}\label{sec:3-5-3}
+The group ran six key test cases, one for each main feature of the simulation, using the simulated student and organization records loaded at startup. The first test checked automatic assignment in TACTICS. When the program started, the enrolled BSCS student Rex Albeus was assigned to TACTICS (M-001) and to the Computer Science Society (M-004) without submitting an application. The BSN student Maria Santos was assigned only to the Nursing Society. The inactive and graduated student received no co-curricular membership. The second test checked eligibility. When the inactive student
+
+entered his ID, the system displayed a message that inactive students were restricted from active participation. It also displayed a similar message that the graduated student would be ineligible to participate in any organization. In both cases, the student menu was not opened.
+
+The next tests covered the University Choir Office and the administrator functions. Maria Santos first tried to submit an officer application and was blocked because she had no active membership. She then submitted a membership application, which was recorded as A-001 with the status PENDING and no reviewer, and a notification was added to her account. In a separate case, Nico Cepeda submitted a membership application to the Math Circle, which required BSCS. It was recorded as PENDING, but when the administrator tried to accept it, the validation failed, and the system changed the status to REJECTED instead and created no membership. The administrator then accepted A-001, which changed its status to ACCEPTED and created an ACTIVE membership (M-007) for Maria, and rejected A-003, which is Nico Cepeda’s student id. His application changed to REJECTED and created no membership. Each decision sent a notification to the student.
+
+The last tests covered officer applications and status changes. After her membership was active, Maria submitted an officer application to the University Choir Office, and it was recorded as A-004 with the status PENDING. The administrator then changed her membership M-007 from ACTIVE to INACTIVE. The status was updated, the record stayed in the membership list, and a notification was sent to her. All six test cases produced the expected results on the first run, and no failures were recorded.
+
+\section{Tools and Technologies Used}\label{sec:3-6}
+The group selected Java as the programming language for developing the simulation because it supports object-oriented programming through classes, objects, inheritance, and interfaces, allowing the creation of reusable classes such as Student, Organization, Application, and Membership to represent the different components of the system [2]. OnlineGDB and Visual Studio Code were used to write, manage, execute, and debug the Java code, while Draw.io and Lucidchart helped create UML diagrams and other illustrations representing the system's components and processes. For documentation, Overleaf, Microsoft Word, and Google Docs were utilized to organize the project's written content, diagrams, and tables into the manuscript. Overall, these software tools supported the development, documentation, and presentation of the student organization membership management simulation at Ateneo de Naga University.
+
+\chapter{System Analysis}
+\section{Complexity Analysis}\label{sec:4-1}
+The simulation relies on in-memory linear collections (java.util.ArrayList) rather than indexed relational databases or hash-based lookup structures (HashMap, HashSet). Consequently, the algorithmic efficiency of the system is governed by sequential list traversals, where linear lookup and duplicate- checking operations incur O(N) time complexity rather than the O(1) expected time achievable using hash-based indexing [6].
+
+Let S denote the number of students, C the number of co-curricular organizations, E the number of extra- curricular organizations (where total organizations O = C + E), M the average number of membership records per organization (with total memberships M\_total = sum of M\_i across all O organizations), and A the number of submitted applications.
+
+\begin{longtable}{|p{3.0cm}|p{1.6cm}|p{1.6cm}|p{7.7cm}|}
+\caption{Time and space complexity of system operations}\label{tab:complexity}\\
+\hline\textbf{System Operation / Method} & \textbf{Time} & \textbf{Space} & \textbf{Algorithmic Bottleneck and Analysis}\\\hline
+\endfirsthead
+\hline\textbf{System Operation / Method} & \textbf{Time} & \textbf{Space} & \textbf{Algorithmic Bottleneck and Analysis}\\\hline
+\endhead
+Co-curricular auto-assignment (autoAssignMembers) & $O(C\times S\times M)$ & $O(C\times S)$ & Iterates through all $C$ organizations and $S$ students. Each registerMember() invokes findMembership(), which linearly scans up to $M$ existing members to prevent duplicate entries.\\\hline
+Student authentication (findStudent) & $O(S)$ & $O(1)$ & Performs a linear scan across the global students list, comparing userID strings via equalsIgnoreCase().\\\hline
+Membership verification (findMembership / hasActiveMember) & $O(M)$ & $O(1)$ & Scans an organization's internal members list sequentially using reference equality.\\\hline
+Duplicate application check (hasPending) & $O(A)$ & $O(1)$ & Traverses the global applications list to verify whether a PENDING application already exists for a given student, organization, and category.\\\hline
+Student history queries (showStudentMemberships) & $O(O\times M)$ & $O(O)$ & Allocates a temporary combined ArrayList and performs a linear membership lookup across every organization.\\\hline
+Administrator application review (applicationsModule) & $O(A)$ & $O(1)$ & Prints all applications and performs a linear search by applicationID upon selection; status mutation and validate() execute in $O(M)$ due to hasActiveMember().\\\hline
+Administrator membership management (membersModule) & $O(M_{total})$ & $O(M_{total})$ & Copies membership references from every organization into a temporary list before displaying and searching linearly by membershipID.\\\hline
+Notification storage (receiveNotification) & $O(1)$ amortized & $O(K)$ & Appends strings to a student's internal notifications list, where $K$ is the number of notifications per student. The list grows over runtime.\\\hline
+\end{longtable}
+
+\section{Functionality Analysis}\label{sec:4-2}
+Following standard software verification practices [3], tracing execution paths against the Input- Process-Output (IPO) model (Figure 2.1), the Overall Program Flowchart (Figure 2.2), and the empirical requirements from Chapter 3 confirms the core workflows function as specified, alongside several edge- case anomalies.
+
+\subsection{Verified Functional Compliance}\label{sec:4-2-1}
+Enrollment Gatekeeping: Student.isEligible() strictly enforces Status.ENROLLED. Both INACTIVE (2023-0004) and GRADUATED (2019-0006) accounts are intercepted at studentRole() with distinct, flow-accurate restriction messages before the Student Menu renders.
+
+Polymorphic Registration Rules: CoCurricularOrg.registerMember() evaluates assignedCollege and assignedProgram (including the "ANY" wildcard) without requiring an application, whereas ExtraCurricularOrg.registerMember()         validates      membershipRequirements          only      upon MembershipApp.approve().
+
+Deferred Validation \& Auto-Rejection: In Application.approve(), calling validate() at the moment of administrative approval guarantees that if a student's eligibility or organization requirement is unmet (e.g., Nico Cepeda applying to Math Circle), the system overrides an ACCEPTED decision and marks the record REJECTED without instantiating a Membership.
+
+State Persistence \& Audit Trail: Deactivating a membership in membersModule() mutates Membership.status to INACTIVE while retaining the object inside Organization.members, preserving historical membership records while immediately revoking hasActiveMember() privileges for officer/ volunteer applications.
+
+\subsection{Edge-Case Deficiencies \& Logic Gaps}\label{sec:4-2-2}
+Irreversible Inactive Membership Lockout: n organizationActions(), choosing option 1. Membership     checks     if   (org.findMembership(s) !=   null)   and   blocks   reapplication.   Because findMembership() returns any existing Membership object regardless of whether its status is ACTIVE or INACTIVE, a student whose membership was deactivated cannot submit a new membership application, nor does membersModule() offer a workflow to resolve duplicate applications if reactivated.
+
+State Regression via PENDING Reset: In applicationsModule(), an administrator can change an already ACCEPTED application back to PENDING (app.resetTo\allowbreak Pending()). However, resetToPending() does not revoke or roll back the Membership object that was already instantiated by onAccepted(), creating an inconsistent state where a student holds an ACTIVE membership alongside a PENDING membership application [3].
+
+Reference Equality Coupling: Organization.findMembership(Student s) compares object references        (m.getStudent()       ==        s)       rather       than       unique        identifiers (m.get\allowbreak Student().\allowbreak getUserID().\allowbreak equals(\allowbreak s.getUserID())) [5]. While safe in a single-session in-memory run, any future deserialization or database reloading that instantiates separate Student objects for the same ID would cause findMembership() to fail silently.
+
+Unbounded String Inputs: While menu choices are guarded against NumberFormatException via readInt(), Student and Organization attributes accept arbitrary strings without domain validation.
+
+\section{Structural Validity Analysis}\label{sec:4-3}
+Evaluating the code implementation against the UML Class Diagram (Figure 2.3) and Object- Oriented Design Principles [1] demonstrates high architectural fidelity, with minor structural divergences between the specification and implementation.
+
+\subsection{Alignment with UML Class Diagram (Figure 2.3)}\label{sec:4-3-1}
+All three generalization trees match Figure 2.3: User -> \{Student, Administrator\}, Organization -> \{CoCurricularOrg, ExtraCurricularOrg\}, and Application -> \{MembershipApp, OfficerApp, VolunteerApp\} [1]. When it comes to the interface realization and polymorphism, Application cleanly implements Reviewable (approve(), reject(), disqualify()) and defines abstract validate() and hook onAccepted() methods. This allows Main and Administrator to process all three application subtypes uniformly through dynamic dispatch without instanceof type-checking [2]. Lastly, all entity fields (userID, passcode, enrollmentStatus, status, members) are declared private or private final. Notably, Organization.getMembers() exposes the mutable internal List, which weakens encapsulation since external callers could call .clear() or .add() directly without passing through registerMember(); returning Collections.unmodifiableList(members) would enforce strict encapsulation [5].
+
+\subsection{Structural Divergences Between Paper and Code}\label{sec:4-3-2}
+\begin{longtable}{|p{2.4cm}|p{3.5cm}|p{3.7cm}|p{4.0cm}|}
+\caption{Paper specification versus code implementation}\label{tab:paper-code}\\
+\hline\textbf{Design Element} & \textbf{Paper Specification (Chapter 2)} & \textbf{Code Implementation} & \textbf{Validity Impact}\\\hline
+\endfirsthead
+\hline\textbf{Design Element} & \textbf{Paper Specification (Chapter 2)} & \textbf{Code Implementation} & \textbf{Validity Impact}\\\hline
+\endhead
+Administrator.\allowbreak update\allowbreak Membership\allowbreak Status & Figure 2.3 shows updateMembershipStatus() with no parameters. & Takes (Membership m, String newStatus). & The code signature is functionally more specific; the UML diagram omits method parameters across multiple classes.\\\hline
+Administrator.\allowbreak review \allowbreak Application & Figure 2.3 shows reviewApplication() with no parameters. & Takes (Application app, String newStatus). & Updating UML method signatures to include parameters would improve diagram accuracy.\\\hline
+Membership\allowbreak App association & Figure 2.3 links Application to Organization through submitted\_to. & MembershipApp stores a redundant private final ExtraCurricularOrg extraOrg alongside super.organization. & Minor structural redundancy; extraOrg avoids downcasting in validate() and onAccepted().\\\hline
+Application reviewer tracking & Table 2.1 omits reviewer from Application parameters. & Application includes a private Administrator reviewer. & Matches the 0..1 reviewed\_by association in Figure 2.3, though Table 2.1 should document it for completeness.\\\hline
+God-class / procedural UI coupling & Section 3.5.1 describes modular Student and Administrator components. & Main acts as application entry point, data repository (static lists), and console UI controller. & Acceptable for a prototype; separating persistence and state management into a SimulationEngine or Repository class would improve separation of concerns [7].\\\hline
+\end{longtable}
+
+\chapter{Discussion}
+\section{System Capabilities}\label{sec:5-1}
+The simulation represented the two membership procedures that the interviews described. In TACTICS, the co-curricular organization, enrolled students were assigned to their organizations at startup based on their college and program, without a membership application. In the University Choir Office, the extra-curricular organization, students submitted a membership application that stayed PENDING until the administrator accepted, rejected, or disqualified it. Accepting an application created an ACTIVE membership. The program also applied the eligibility rules from Chapter 2. The Inactive and graduated students were stopped before the student menu opened, and only students with an ACTIVE membership could submit officer or volunteer applications. When the administrator tried to accept an application that failed the organization's requirement, the system marked it REJECTED instead, as the Math Circle test showed.
+
+The administrator features worked through a passcode login and two modules. In the Applications module, the administrator viewed submitted applications and updated their statuses. In the Members module, the administrator viewed membership records and changed them between ACTIVE and INACTIVE. This meant inactive records stayed in the list. Each status change sent a notification to the student. The program also followed the four OOP principles stated in Chapter 3. User and Organization were abstract classes with their own subclasses, registerMember() and validate() were overridden for different behaviors, and the Reviewable interface gave every application the same review operations. All six test cases in Section 3.5.3 produced the expected results.
+
+\section{System Limitations}\label{sec:5-2}
+The program had several technical limits. For example, the data stored is held in in-memory lists and loaded from hardcoded sample records, so nothing was saved after the program closed. Students, organizations, and the administrator passcode could not be added or changed while the program was running. The program was console-based, with a single administrator account protected by one fixed passcode. Notifications were stored in the student's account and printed on the console, so no emails were sent, although the interviews showed that the Choir sent results by email. Testing was also limited. It was functional testing of selected cases on sample data, with no automated tests and no real users.
+
+The model also simplified what the respondents described, as noted in Section 3.3. The Choir's multi- stage screening was reduced to one application with the status PENDING. The Choir's Trainee probation, TACTICS's membership fee, and the Choir's open-ended member limit were not simulated. The officer and volunteer applications were recorded only by category, not by position. The program allowed volunteer applications in every organization, even though the Choir had no volunteer opportunities. In the program, a student whose membership became INACTIVE could not reapply because the old record remained, and no process for reactivation existed. The findings of Chapter 3 also came from only two respondents, one from each organization type. One of them was a member of the group, and some of that respondent's answers were left unconfirmed. The interview findings therefore may not represent every student organization at the university.
+
+\section{Real-World Applications and Implications}\label{sec:5-3}
+As a simulation, the project is a model of the process and not a working tool for the university. It is nonetheless useful as a learning and planning aid. Students can see how co-curricular and extra- curricular membership differ and what eligibility rules apply before they join, which supports the significance stated in Section 1.5. Organization officers can use the model as a reference for how a review process with clear statuses (PENDING, ACCEPTED, REJECTED, DISQUALIFIED) shows applicants where they stand, instead of leaving them to wait for an email. The Choir's experience, in which handling many auditionees was hard, suggests that a shared record of applications and decisions could reduce this workload.
+
+For developers and future Computer Study students, the project can serve as an example of how interview findings can be turned into classes, relationships, and rules, and how the four OOP principles keep the design organized. Because the model separates organization type from application type and status values, new organization types or application categories could be added without rewriting the existing classes. Student involvement has been linked to the college experience [4], so a system that makes joining organizations easier to follow may support that involvement. Any real use would require connecting to actual enrollment records, which the simulation intentionally did not do.
+
+\section{Future Improvements}\label{sec:5-4}
+The most significant advancement of this simulation would be having a system to store data persistently, using a file system or database. This capability would allow student, organization,
+
+application, and membership data to be saved. The potential for further improvements in this simulation would be the introduction of individual organization management systems where each organization would have its own system designed specifically for its needs and purpose. The systems would allow for all the features of this simulation for managing a particular organization, including membership management, application management, attendance tracking, events management, announcements, financial tracking, and activity records, among many others. Some organizations may have their own specific functions like Choir's stages or probation, officer elections, member limits, or management of different positions and roles.
+
+The administrative features could be further improved to support the capability for several administrator accounts along with secure log-in features, management of student and organization records, organization reactivation, and real email communication with registered stakeholders. Each organization would also be able to create its own administrator dashboard that allows the officers of the organization to manage members, review applications, organize events, and track organizational information without affecting the operations of other systems. Additionally, automation of unit testing is possible to validate the functioning of an application at the level of each individual unit in a system, while developing a graphical or web-based interface would make the system more accessible and usable.
+
+\appendix
+
+\chapter*{Appendix A: AI Use Disclosure}
+\addcontentsline{toc}{chapter}{Appendix A: AI Use Disclosure}
+The group used AI-assisted tools in the preparation of the project and its technical documentation. Fireflies.ai was used by one group member to transcribe the recorded interview with Christian Dane R. Naz, president of TACTICS. Grammarly was used as a supplementary writing tool to identify grammatical issues, improve sentence structure, and support the clarity and readability of the manuscript. ChatGPT was used as a supplementary tool to clarify concepts, explain technical topics, and provide suggestions concerning the organization and clarity of written explanations. The researchers remain responsible for checking the accuracy of the information, technical descriptions, and final content submitted in this manuscript.
+
+\chapter*{Appendix B: GitHub Repository Guide}
+\addcontentsline{toc}{chapter}{Appendix B: GitHub Repository Guide}
+The group's public GitHub repository contains the Java source code of the simulation and a README file. The repository is available at: \url{https://github.com/rexgabriellalbeus-hash/StudentOrgSimulation}.
+
+\section*{Repository Structure}
+The repository has a \texttt{README.md} file at the root and a \texttt{StudentOrgSimulation} folder that holds the 14 Java files, one for each class or interface of the UML class diagram (Figure~2.3), plus the \texttt{Main} class and the \texttt{Status} constants.
+
+\begin{longtable}{|l|p{8cm}|}
+\hline
+\textbf{File} & \textbf{Purpose}\\
+\hline
+\endfirsthead
+\hline
+\textbf{File} & \textbf{Purpose}\\
+\hline
+\endhead
+\texttt{README.md} & Project description, group members, overview of the two organization types, repository structure\\
+\hline
+\texttt{Main.java} & Program flow, role menus (Student and Administrator), and sample data\\
+\hline
+\texttt{Status.java} & Constants for the allowed enrollment, application, and membership statuses\\
+\hline
+\texttt{Reviewable.java} & Interface declaring \texttt{approve()}, \texttt{reject()}, and \texttt{disqualify()}\\
+\hline
+\texttt{User.java} & Abstract parent class of \texttt{Student} and \texttt{Administrator}\\
+\hline
+\texttt{Student.java} & Student record, eligibility check, and the application methods\\
+\hline
+\texttt{Administrator.java} & Login, application review, membership status updates, and student notification\\
+\hline
+\texttt{Organization.java} & Abstract parent class of the two organization types\\
+\hline
+\texttt{CoCurricularOrg.java} & Automatic membership by college or program\\
+\hline
+\texttt{ExtraCurricularOrg.java} & Membership requirements and registration after acceptance\\
+\hline
+\texttt{Application.java} & Abstract application class that implements \texttt{Reviewable}\\
+\hline
+\texttt{MembershipApp.java} & Membership application and its validation rule\\
+\hline
+\texttt{OfficerApp.java} & Officer application and its validation rule\\
+\hline
+\texttt{VolunteerApp.java} & Volunteer application and its validation rule\\
+\hline
+\texttt{Membership.java} & Link between a student and an organization, with ACTIVE or INACTIVE status\\
+\hline
+\end{longtable}
+
+\section*{Requirements}
+The program requires a Java Development Kit (JDK) version 11 or newer. No external libraries are used.
+
+\section*{How to Compile and Run}
+Download or clone the repository, open a terminal in the \texttt{StudentOrgSimulation} folder, and compile all the source files together, since each class depends on the others:
+\begin{verbatim}
+javac *.java
+java Main
+\end{verbatim}
+The administrator passcode is \texttt{admin123}. A student logs in using one of the following sample student IDs:
+
+\begin{center}
+\begin{tabular}{|l|l|l|l|}
+\hline
+\textbf{Student ID} & \textbf{Name} & \textbf{College/Program} & \textbf{Enrollment Status}\\
+\hline
+2023-0001 & Rex Albeus & CCS / BSCS & Enrolled\\
+\hline
+2023-0002 & Renz Balondo & CCS / BSCS & Enrolled\\
+\hline
+2023-0003 & Nico Cepeda & CCS / BSIT & Enrolled\\
+\hline
+2023-0004 & Lander Sto. Domingo & CCS / BSCS & Inactive (restricted)\\
+\hline
+2023-0005 & Maria Santos & CN / BSN & Enrolled\\
+\hline
+2019-0006 & Juan Dela Cruz & CCS / BSIT & Graduated (blocked)\\
+\hline
+\end{tabular}
+\end{center}
+
+\section*{How to Navigate the Code}
+Start with \texttt{Main.java} to follow the program flow shown in Figure~2.2. Then read \texttt{Application.java} and its three subclasses for the review process, \texttt{Organization.java} and its two subclasses for the membership rules, and \texttt{Student.java} and \texttt{Administrator.java} for the two user roles.
+
+\chapter*{Appendix C: Program Screenshots}
+\addcontentsline{toc}{chapter}{Appendix C: Program Screenshots}
+
+\begin{figure}[H]\centering\includegraphics[width=0.58\textwidth]{figure-004.png}\caption{Program screenshot from the submitted manuscript.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.58\textwidth]{figure-005.png}\caption{Additional program screenshot from the submitted manuscript.}\end{figure}
+\begin{figure}[H]\centering\includegraphics[width=0.58\textwidth]{figure-006.png}\caption{Additional program screenshot from the submitted manuscript.}\end{figure}
+
+\begin{thebibliography}{9}
+\addcontentsline{toc}{chapter}{References}
+\bibitem{omg} Object Management Group (OMG). 2017. \textit{OMG Unified Modeling Language (OMG UML), Version 2.5.1}. Retrieved December 12, 2026 from \url{https://www.omg.org/spec/UML/2.5.1}.
+\bibitem{oracle} Oracle. n.d. \textit{Object-Oriented Programming Concepts}. The Java Tutorials. Retrieved December 12, 2026 from \url{https://docs.oracle.com/javase/tutorial/java/concepts/}.
+\bibitem{sommerville} Ian Sommerville. 2021. \textit{Software Engineering} (10th ed.). Pearson.
+\bibitem{astin} Alexander W. Astin. 1984. Student involvement: A developmental theory for higher education. \textit{Journal of College Student Personnel} 25, 4 (1984), 297--308.
+\bibitem{bloch} Joshua Bloch. 2018. \textit{Effective Java} (3rd ed.). Addison-Wesley Professional.
+\bibitem{cormen} Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. 2022. \textit{Introduction to Algorithms} (4th ed.). MIT Press.
+\bibitem{martin} Robert C. Martin. 2017. \textit{Clean Architecture: A Craftsman's Guide to Software Structure and Design}. Prentice Hall.
+\end{thebibliography}
+\end{document}
