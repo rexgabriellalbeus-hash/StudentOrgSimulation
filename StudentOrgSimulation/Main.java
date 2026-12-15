@@ -170,7 +170,6 @@ public class Main {
         for (String n : s.getNotifications()) System.out.println("  - " + n);
     }
 
-    // ---------- ADMIN ROLE ----------
     private static void adminRole() {
         boolean ok = false;
         for (int attempt = 1; attempt <= 3 && !ok; attempt++) {
@@ -242,7 +241,6 @@ public class Main {
         System.out.println("Updated: " + target);
     }
 
-    // ---------- helpers ----------
     private static Student findStudent(String id) {
         for (Student s : students)
             if (s.getUserID().equalsIgnoreCase(id.trim())) return s;
