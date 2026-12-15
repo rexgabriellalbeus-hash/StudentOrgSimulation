@@ -27,6 +27,7 @@ All data is fictional, held in memory, and does not affect any real university r
 ```
 .
 ├── README.md
+├── GroupALBEUS_ZC22_StudentOrgMembership.tex        Overleaf Latex code file
 └── StudentOrgSimulation/
     ├── Main.java              Program flow, menus, and sample data
     ├── Status.java            Status constants (enrollment, application, membership)
